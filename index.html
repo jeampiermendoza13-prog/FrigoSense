@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FRIGOSENSE | Panel de Control</title>
+
+<link rel="stylesheet" href="CSS/estilos.css">
+    <!-- Librerías -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JavaScript del sistema -->
+    <script src="JS/app.js" defer></script>
+</head>
+
+<body>
+
+<!-- ==========================================
+     FRIGOSENSE - LOGIN PREMIUM 3D
+========================================== -->
+
+<section id="loginScreen" class="login-screen">
+
+    <div class="login-container">
+
+        <!-- PANEL VISUAL -->
+        <div class="login-visual">
+
+            <div class="visual-brand">
+                <div class="login-logo">
+                    <i data-lucide="snowflake"></i>
+                </div>
+                <span>FRIGOSENSE</span>
+            </div>
+
+            <div class="visual-content">
+                <span class="visual-tag">
+                    <i data-lucide="activity"></i>
+                    TECNOLOGÍA INTELIGENTE
+                </span>
+
+                <h1>
+                    Conservación<br>
+                    inteligente.<br>
+                    <span>Control total.</span>
+                </h1>
+
+                <p>
+                    Gestiona y supervisa tus sistemas de
+                    refrigeración desde una plataforma
+                    diseñada para el futuro.
+                </p>
+
+                <div class="visual-scene">
+                    <div class="ice-orbit orbit-one"></div>
+                    <div class="ice-orbit orbit-two"></div>
+
+                    <div class="ice-core">
+                        <i data-lucide="snowflake"></i>
+                    </div>
+
+                    <div class="temperature-card">
+                        <i data-lucide="thermometer-snowflake"></i>
+                        <div>
+                            <small>MONITOREO TÉRMICO</small>
+                            <strong>IoT INTELIGENTE</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-footer">
+                <span>FRIGOSENSE TECHNOLOGY</span>
+                <span>SMART COLD MANAGEMENT</span>
+            </div>
+
+        </div>
+
+        <!-- PANEL DE ACCESO -->
+        <div class="login-form-container">
+
+            <div class="login-form-content">
+
+                <div class="mobile-brand">
+                    <i data-lucide="snowflake"></i>
+                    FRIGOSENSE
+                </div>
+
+                <span class="login-welcome">
+                    PLATAFORMA DE GESTIÓN
+                </span>
+
+                <h2>Bienvenido de nuevo</h2>
+
+                <p class="login-description">
+                    Ingresa tus credenciales para acceder
+                    a tu espacio de gestión.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">
+                        Correo electrónico
+                    </label>
+
+                    <div class="login-input">
+                        <i data-lucide="mail"></i>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Ingresa tu correo"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <div class="login-input">
+                        <i data-lucide="lock"></i>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Mostrar contraseña">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+
+                    <p
+                        id="loginMessage"
+                        class="login-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button">
+
+                        <span>Iniciar sesión</span>
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <div class="login-security">
+                    <i data-lucide="shield-check"></i>
+                    <span>Acceso protegido y autenticación segura</span>
+                </div>
+
+            </div>
+
+            <div class="login-copyright">
+                © 2026 FrigoSense · Todos los derechos reservados
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- DASHBOARD -->
+<div class="dashboard" style="display: none;">
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+
+      <div class="logo">
+    <i data-lucide="snowflake" class="logo-icon"></i>
+
+    <div class="logo-text">
+        <h2>FRIGOSENSE</h2>
+        <small>SMART CONTROL</small>
+    </div>
+</div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="navigation">
+
+            <a href="#inicio" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Inicio</span>
+            </a>
+
+            <a href="#graficas" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Gráficas</span>
+            </a>
+
+            <a href="#historial" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Historial</span>
+            </a>
+
+            <a href="#reportes" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Reportes</span>
+            </a>
+
+            <a href="#configuracion" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Configuración</span>
+            </a>
+
+        </nav>
+
+       
+
+<div class="sidebar-bottom">
+
+    <div class="connection-indicator">
+        <span class="status-dot"></span>
+
+        <div>
+            <strong>Estado del sistema</strong>
+            <small>Esperando mediciones</small>
+        </div>
+    </div>
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="logout-button">
+
+        <i data-lucide="log-out"></i>
+        <span>Cerrar sesión</span>
+
+    </button>
+
+</div>
+
+</aside>
+
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false">
+
+                ☰
+
+            </button>
+
+            <div class="topbar-heading">
+
+                <p class="breadcrumb" id="pageBreadcrumb">
+                    Panel / Inicio
+                </p>
+
+                <h1 id="pageTitle">Inicio</h1>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Sistema activo
+                </div>
+
+                <div class="clock" id="clock">
+                    00:00:00
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PANTALLA INICIO -->
+        <section class="section active-section" id="inicio">
+
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">
+                        SISTEMA INTELIGENTE IoT
+                    </span>
+
+                    <h2>
+                        Bienvenido a tu centro de monitoreo
+                    </h2>
+
+                    <p>
+                        Supervisa las condiciones ambientales y el estado
+                        de acceso desde un solo lugar.
+                    </p>
+
+                    <a href="#sensores" class="primary-button">
+                        Ver sensores →
+                    </a>
+
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="central-chip">IoT</div>
+                </div>
+
+            </section>
+
+
+            <!-- SENSORES -->
+            <section class="section" id="sensores">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-subtitle">
+                            INFORMACIÓN EN TIEMPO REAL
+                        </p>
+
+                        <h2>Estado de los sensores</h2>
+                    </div>
+
+                    <span class="demo-tag">
+                        ESPERANDO DATOS
+                    </span>
+
+                </div>
+
+
+                <div class="sensor-grid">
+
+
+                    <!-- TARJETA TEMPERATURA -->
+<article class="sensor-card sensor-temperature-card">
+                        <div class="sensor-top">
+
+                            <div class="sensor-icon">
+                                <i data-lucide="thermometer"></i>
+                            </div>
+
+                            <span class="sensor-indicator">●</span>
+
+                        </div>
+
+                        <p class="sensor-name">
+                            Temperatura
+                        </p>
+
+                        <div class="sensor-value">
+                            <span id="temperature">--</span>
+                            <small>°C</small>
+                        </div>
+
+                        <p class="sensor-description">
+                            Sensor DHT22
+                        </p>
+
+                    </article>
+
+
+                    <!-- TARJETA HUMEDAD -->
+                    <article class="sensor-card humidity-card">
+
+                        <div class="sensor-top">
+
+                            <div class="sensor-icon">
+                                <i data-lucide="droplet"></i>
+                            </div>
+
+                            <span class="sensor-indicator">●</span>
+
+                        </div>
+
+                        <p class="sensor-name">
+                            Humedad
+                        </p>
+
+                        <div class="sensor-value">
+                            <span id="humidity">--</span>
+                            <small>%</small>
+                        </div>
+
+                        <p class="sensor-description">
+                            Humedad ambiental
+                        </p>
+
+                    </article>
+
+
+                  <!-- TARJETA ESTADO DE REFRIGERACIÓN -->
+<article class="sensor-card refrigeration-card">
+
+    <div class="sensor-top">
+
+        <div class="sensor-icon">
+            <i data-lucide="snowflake"></i>
+        </div>
+
+        <span class="sensor-indicator">●</span>
+
+    </div>
+
+    <p class="sensor-name">
+        Estado de refrigeración
+    </p>
+
+    <div class="door-status" id="refrigerationStatus">
+        Sin datos
+    </div>
+
+    <p class="sensor-description">
+        Condiciones de conservación
+    </p>
+
+</article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- PANTALLA GRÁFICAS -->
+        <section class="section" id="graficas">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-subtitle">
+                        ANÁLISIS AMBIENTAL
+                    </p>
+
+                    <h2>Monitoreo de temperatura</h2>
+                </div>
+
+            </div>
+
+
+            <div class="panel chart-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Variación de temperatura</h3>
+                        <p>Historial de mediciones registradas</p>
+                    </div>
+
+                    <span class="chart-unit">°C</span>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="environmentChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PANTALLA HISTORIAL -->
+        <section class="section" id="historial">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-subtitle">
+                        ACTIVIDAD DEL DISPOSITIVO
+                    </p>
+
+                    <h2>Historial de FRIGOSENSE</h2>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="printHistory"
+                    type="button">
+
+                    Imprimir / PDF
+
+                </button>
+
+            </div>
+
+
+            <div class="panel history-filters">
+
+                <div class="history-filter-item">
+
+                    <label for="historyPeriod">
+                        Período
+                    </label>
+
+                    <select id="historyPeriod">
+
+                        <option value="1">Hoy</option>
+
+                        <option value="7" selected>
+                            Últimos 7 días
+                        </option>
+
+                        <option value="30">
+                            Últimos 30 días
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="history-filter-item">
+
+                    <label for="historyType">
+                        Tipo de registro
+                    </label>
+
+                    <select id="historyType">
+
+                        <option value="todos">
+                            Todos los registros
+                        </option>
+
+                        <option value="medicion">
+                            Mediciones
+                        </option>
+
+                        <option value="puerta">
+                            Puerta
+                        </option>
+
+                        <option value="alerta">
+                            Alertas
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-summary">
+
+                <div class="history-summary-card">
+                    <span>Registros encontrados</span>
+                    <strong id="historyTotal">--</strong>
+                </div>
+
+                <div class="history-summary-card">
+                    <span>Mediciones</span>
+                    <strong id="historyMeasurements">--</strong>
+                </div>
+
+                <div class="history-summary-card">
+                    <span>Eventos</span>
+                    <strong id="historyEvents">--</strong>
+                </div>
+
+            </div>
+
+
+            <div class="panel history-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Registro de actividad</h3>
+                        <p>Mediciones y eventos almacenados en Supabase</p>
+                    </div>
+
+                </div>
+
+                <div id="historyList" class="history-list">
+                    <p class="history-empty">
+                        Cargando historial...
+                    </p>
+                </div>
+
+            </div>
+
+
+            <p id="historyMessage" class="history-message">
+                Consultando registros...
+            </p>
+
+        </section>
+
+
+        <!-- PANTALLA REPORTES -->
+        <section class="section" id="reportes">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-subtitle">
+                        ANÁLISIS Y RESULTADOS
+                    </p>
+
+                    <h2>Reportes de monitoreo</h2>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="printReport"
+                    type="button">
+
+                    Imprimir / PDF
+
+                </button>
+
+            </div>
+
+
+            <div class="panel report-filter">
+
+                <div>
+                    <strong>Período del reporte</strong>
+
+                    <p>
+                        Selecciona el período que deseas consultar.
+                    </p>
+                </div>
+
+                <select id="reportPeriod">
+
+                    <option value="1">Hoy</option>
+
+                    <option value="7" selected>
+                        Últimos 7 días
+                    </option>
+
+                    <option value="30">
+                        Últimos 30 días
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="report-grid">
+
+
+                <article class="report-card">
+
+                    <h3>Temperatura</h3>
+
+                    <p class="report-description">
+                        Datos registrados por el sensor DHT22
+                    </p>
+
+                    <div class="report-main-value">
+                        <span id="reportTempAvg">--</span>
+                        <small>°C promedio</small>
+                    </div>
+
+                    <div class="report-details">
+
+                        <p>
+                            Mínima:
+                            <strong id="reportTempMin">--</strong> °C
+                        </p>
+
+                        <p>
+                            Máxima:
+                            <strong id="reportTempMax">--</strong> °C
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="report-card">
+
+                    <h3>Humedad</h3>
+
+                    <p class="report-description">
+                        Datos registrados por el sensor DHT22
+                    </p>
+
+                    <div class="report-main-value">
+                        <span id="reportHumidityAvg">--</span>
+                        <small>% promedio</small>
+                    </div>
+
+                    <div class="report-details">
+
+                        <p>
+                            Mínima:
+                            <strong id="reportHumidityMin">--</strong> %
+                        </p>
+
+                        <p>
+                            Máxima:
+                            <strong id="reportHumidityMax">--</strong> %
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="report-card">
+
+                    <h3>Alertas registradas</h3>
+
+                    <p class="report-description">
+                        Eventos de alerta encontrados en el período
+                    </p>
+
+                    <div class="report-main-value">
+                        <span id="reportAlerts">--</span>
+                        <small>alertas</small>
+                    </div>
+
+                </article>
+
+
+                <article class="report-card">
+
+                    <h3>Mediciones recibidas</h3>
+
+                    <p class="report-description">
+                        Cantidad de registros del sensor
+                    </p>
+
+                    <div class="report-main-value">
+                        <span id="reportTotal">--</span>
+                        <small>registros</small>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div class="panel report-events">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Eventos del período</h3>
+
+                        <p>
+                            Actividad registrada por el sistema FRIGOSENSE
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="reportEventsList" class="report-events-list">
+                    <p class="report-empty">
+                        Cargando eventos...
+                    </p>
+                </div>
+
+            </div>
+
+
+            <p id="reportMessage" class="report-message">
+                Esperando información de Supabase...
+            </p>
+
+        </section>
+
+
+        <!-- PANTALLA CONFIGURACIÓN -->
+        <section class="section" id="configuracion">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-subtitle">
+                        ADMINISTRACIÓN DEL SISTEMA
+                    </p>
+
+                    <h2>Configuración</h2>
+                </div>
+
+                <span class="demo-tag">
+                    PANEL DE CONTROL
+                </span>
+
+            </div>
+
+
+            <div class="panel settings-device">
+
+                <div>
+
+                    <p class="settings-label">
+                        DISPOSITIVO IoT
+                    </p>
+
+                    <h3>ESP32 Refrigeradora 01</h3>
+
+                    <p>Código: FRIGO-ESP32-001</p>
+
+                    <p>Sensor ambiental: DHT22</p>
+
+                </div>
+
+                <span class="configuration-badge">
+                    Pendiente de conexión
+                </span>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+
+                <!-- CONFIGURACIÓN TEMPERATURA -->
+                <div class="panel settings-card">
+
+                    <div class="settings-title">
+
+                        <span class="settings-icon">
+                            <i data-lucide="thermometer"></i>
+                        </span>
+
+                        <div>
+                            <h3>Temperatura</h3>
+                            <p>Configura los límites de referencia</p>
+                        </div>
+
+                    </div>
+
+
+                    <label for="tempMin">
+                        Temperatura mínima (°C)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="tempMin"
+                        value="2"
+                        step="0.1">
+
+
+                    <label for="tempMax">
+                        Temperatura máxima (°C)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="tempMax"
+                        value="8"
+                        step="0.1">
+
+
+                    <label class="settings-toggle">
+
+                        <input
+                            type="checkbox"
+                            id="tempAlerts"
+                            checked>
+
+                        Activar alertas de temperatura
+
+                    </label>
+
+                </div>
+
+
+                <!-- CONFIGURACIÓN HUMEDAD -->
+                <div class="panel settings-card">
+
+                    <div class="settings-title">
+
+                        <span class="settings-icon">
+                            <i data-lucide="droplet"></i>
+                        </span>
+
+                        <div>
+                            <h3>Humedad</h3>
+                            <p>Configura los límites de referencia</p>
+                        </div>
+
+                    </div>
+
+
+                    <label for="humidityMin">
+                        Humedad mínima (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="humidityMin"
+                        value="40"
+                        min="0"
+                        max="100">
+
+
+                    <label for="humidityMax">
+                        Humedad máxima (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="humidityMax"
+                        value="70"
+                        min="0"
+                        max="100">
+
+
+                    <label class="settings-toggle">
+
+                        <input
+                            type="checkbox"
+                            id="humidityAlerts"
+                            checked>
+
+                        Activar alertas de humedad
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICACIONES -->
+            <div class="panel settings-card settings-notifications">
+
+                <h3>Notificaciones y alertas</h3>
+
+                <label class="settings-toggle">
+
+                    <input
+                        type="checkbox"
+                        id="doorAlerts"
+                        checked>
+
+                    Alertas por apertura de puerta
+
+                </label>
+
+
+                <label class="settings-toggle">
+
+                    <input
+                        type="checkbox"
+                        id="connectionAlerts"
+                        checked>
+
+                    Alertas por pérdida de conexión
+
+                </label>
+
+            </div>
+
+
+            <!-- ACCIONES -->
+            <div class="settings-actions">
+
+                <button
+                    class="primary-button"
+                    id="saveSettings"
+                    type="button">
+
+                    Guardar configuración
+
+                </button>
+
+                <span id="settingsMessage"></span>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DEL SISTEMA -->
+            <div class="panel settings-card settings-information">
+
+                <h3>Información del sistema</h3>
+
+
+                <div class="settings-info-row">
+                    <span>Proyecto</span>
+                    <strong>FRIGOSENSE</strong>
+                </div>
+
+                <div class="settings-info-row">
+                    <span>Microcontrolador</span>
+                    <strong>ESP32</strong>
+                </div>
+
+                <div class="settings-info-row">
+                    <span>Sensor ambiental</span>
+                    <strong>DHT22</strong>
+                </div>
+
+                <div class="settings-info-row">
+                    <span>Base de datos</span>
+                    <strong>Supabase</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- INICIALIZACIÓN DE ICONOS LUCIDE -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        } else {
+            console.error(
+                "No se pudo cargar la biblioteca Lucide."
+            );
+        }
+
+    });
+</script>
+
+</body>
+</html>   
